@@ -197,6 +197,42 @@ tr:last-child td { border-bottom:0; }
   .form-group.full { grid-column:auto; }
   .today-pill { display:none; }
 }
+
+/* Mobile-first teacher directory: turn dense desktop rows into readable staff cards. */
+@media (max-width: 650px) {
+  .teachers-card { padding: 12px; }
+  .teachers-card .toolbar { display:grid; grid-template-columns:minmax(0,1fr) minmax(110px,.7fr); gap:9px; align-items:stretch; }
+  .teachers-card .toolbar #teacher-search { grid-column:1 / -1; width:100%; min-width:0; }
+  .teachers-card .toolbar #teacher-filter { width:100%; min-width:0; }
+  .teachers-card .toolbar .muted { align-self:center; text-align:right; line-height:1.35; }
+  .teachers-card .table-wrap { overflow:visible; width:100%; }
+  .teachers-table, .teachers-table tbody { display:block; width:100%; }
+  .teachers-table thead { display:none; }
+  .teachers-table tr { display:block; width:100%; margin:0 0 11px; padding:10px 11px; background:#F9FBFD; border:1px solid #E2E9F1; border-radius:12px; }
+  .teachers-table td { display:grid; grid-template-columns:minmax(92px, 34%) minmax(0,1fr); align-items:start; gap:8px; width:100% !important; padding:7px 0; border-bottom:1px solid #E9EEF4; font-size:12px; overflow-wrap:anywhere; }
+  .teachers-table td:last-child { border-bottom:0; padding-bottom:1px; }
+  .teachers-table td::before { color:#74849A; font-size:10px; font-weight:750; letter-spacing:.35px; text-transform:uppercase; line-height:1.4; }
+  .teachers-table td:nth-child(1)::before { content:"Teacher"; }
+  .teachers-table td:nth-child(2)::before { content:"Teaching level"; }
+  .teachers-table td:nth-child(3)::before { content:"Subjects"; }
+  .teachers-table td:nth-child(4)::before { content:"Eligible classes"; }
+  .teachers-table td:nth-child(5)::before { content:"Daily limit"; }
+  .teachers-table td:nth-child(6)::before { content:"Status today"; }
+  .teachers-table td:nth-child(7)::before { content:"Action"; }
+  .teachers-table .person { min-width:0; gap:8px; }
+  .teachers-table .person > div:last-child { min-width:0; }
+  .teachers-table .person-name { font-size:12px; overflow-wrap:anywhere; }
+  .teachers-table .person-sub { font-size:10px; }
+  .teachers-table .small-btn { justify-self:start; min-height:34px; padding:7px 13px; }
+  .teachers-card .toolbar .field, .teachers-card .toolbar select { font-size:13px; }
+  .page-head .actions .btn { flex:1 1 auto; }
+}
+@media (max-width: 380px) {
+  .teachers-card .toolbar { grid-template-columns:1fr; }
+  .teachers-card .toolbar #teacher-search { grid-column:auto; }
+  .teachers-card .toolbar .muted { text-align:left; }
+  .teachers-table td { grid-template-columns:88px minmax(0,1fr); }
+}
 </style>
 </head>
 <body>
